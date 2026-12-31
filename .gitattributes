@@ -1,1 +1,4 @@
 * text=auto eol=lf
+
+# O plano do JMeter é um arquivo XML: conta como a linguagem principal no GitHub.
+*.jmx linguist-language=XML linguist-detectable
