@@ -4,9 +4,22 @@
 
 Teste de carga da [ServeRest](https://serverest.dev), uma API REST de loja virtual, com Apache JMeter. Ele mede o login e a lista de produtos com 50 clientes ao mesmo tempo e reprova o pipeline quando a API fica lenta ou começa a falhar.
 
-**[Ver o último relatório do JMeter](https://camillalacerda.github.io/serverest-performance-tests/)**
-
 A mesma aplicação é testada em outros projetos: [API com RestAssured](https://github.com/CamillaLacerda/serverest-api-tests) e [Web com Selenium e Cucumber](https://github.com/CamillaLacerda/serverest-web-tests).
+
+## Resultados
+
+| Requisição | Total | Vazão | Mediana | p95 | Erros |
+|---|---|---|---|---|---|
+| Login | 2010 | 22,6/s | 1 ms | 2 ms | 0% |
+| Listar produtos | 1984 | 22,6/s | 1 ms | 2 ms | 0% |
+
+Resultado da [execução na `main` em 31/12/2026](https://github.com/CamillaLacerda/serverest-performance-tests/actions/runs/53020447005). O relatório é publicado de novo a cada mudança na `main`: **[ver o relatório mais recente](https://camillalacerda.github.io/serverest-performance-tests/)**.
+
+![Resumo do relatório do JMeter, com 3994 requisições e nenhuma falha](docs/imagens/relatorio-resumo.png)
+
+O tempo médio de resposta durante a carga:
+
+![Gráfico do tempo médio de resposta do login e da lista de produtos, em milissegundos](docs/imagens/tempo-de-resposta.png)
 
 ## A carga
 
@@ -29,6 +42,8 @@ Ficam em [`limites.json`](limites.json). O teste falha se um deles estourar:
 | Listar produtos | até 100 ms | até 1% |
 
 O p95 é o tempo que 95% das respostas não passaram. Ele mostra melhor do que a média o que os clientes mais lentos enfrentam.
+
+Os limites têm bastante folga em relação aos resultados acima, porque a API roda na mesma máquina da carga. Eles pegam pioras grandes; as pequenas aparecem ao comparar os relatórios.
 
 Uma resposta também conta como erro quando chega com o status certo e o conteúdo errado, como um login sem token.
 
