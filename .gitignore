@@ -1,0 +1,6 @@
+.jmeter/
+resultado/
+*.jtl
+jmeter.log
+.idea/
+.vscode/
